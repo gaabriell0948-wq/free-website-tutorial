@@ -431,6 +431,7 @@ def render():
     elif args and args[0] == "blend":
         bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT_ROOT, f"{sc.name}.blend"))
     else:
+        sc.render.use_overwrite = False     # resume: skip frames that already exist
         bpy.ops.render.render(animation=True)
 
 
