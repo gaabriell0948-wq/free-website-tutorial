@@ -12,6 +12,9 @@ Everything behind the tutorial video *"I made a Zack D. Films–style Short with
 | `blender/sc01…sc08_*.py` | One Blender script per shot |
 | `audio/` | AI voiceover (Higgsfield "Holden"), word timings, music bed, 11 sound effects |
 | `assemble.py` | Stitches frames + voice + music + SFX + captions into the final MP4 |
+| `tutorial_video/` | Builds the full 12-minute tutorial video (16:9): animated prompt windows, code, before/after renders, captions, music + SFX |
+| `tutorial_video/assets/try1_*.png` | Real "TRY 1" renders of each bug (re-rendered with the bug put back) for the before/after section |
+| `audio/tutorial_music_bed.mp3` | 3-minute lo-fi bed under the tutorial narration (Higgsfield, ElevenLabs Music) |
 
 ## Rebuild the Short
 
@@ -22,3 +25,16 @@ RENDER_OUT=../renders python sc05_shrivel.py -- still 110   # one test frame
 for s in sc0*.py; do RENDER_OUT=../renders python $s; done  # all frames (~1,200)
 cd .. && python3 assemble.py renders honey_short.mp4
 ```
+
+## Rebuild the tutorial video
+
+```bash
+ffmpeg -i output/why_honey_never_spoils.mp4 -vf fps=30,scale=518:920 -q:v 3 shortframes/s_%05d.jpg
+cd tutorial_video
+export RENDERS=../renders SHORTFRAMES=../shortframes   # word timings: audio/tutorial_vo/word_timings/
+python3 build.py stills 30 300 600          # quick layout check
+python3 build.py video ../output/tutorial.mp4   # ~20 min on 4 cores
+```
+
+Every pop-up is timed with `P(section, "spoken words")` in `timeline.py`, so it lands on the word that mentions it.
+To drop in your own screen recording later, replace that moment's layer in `timeline.py` with a clip.
