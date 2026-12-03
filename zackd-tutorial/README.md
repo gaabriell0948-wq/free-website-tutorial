@@ -4,6 +4,8 @@ Everything behind the tutorial video *"I made a Zack D. Films–style Short with
 
 | File | What it is |
 |---|---|
+| `TUTORIAL_SCRIPT.md` | The 12:27 tutorial: narration, on-screen directions, CapCut notes, YouTube description + chapters |
+| `audio/tutorial_vo/` | Tutorial narration (AI voice): one MP3 per section in `capcut/`, plus `tutorial_narration_full.mp3` preview |
 | `RESEARCH.md` | Competitor research: what the top "make Zack D videos" tutorials do, and our angle |
 | `PROMPTS.md` | Every prompt shown in the tutorial, in order, with "why it's worded like this" notes |
 | `blender/common.py` | Shared look: lighting, camera, materials, jar/microbe/bee builders |

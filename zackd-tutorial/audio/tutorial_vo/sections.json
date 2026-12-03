@@ -1,0 +1,106 @@
+[
+ {
+  "id": "00",
+  "title": "00 \u00b7 Cold open (0:00\u20130:35)",
+  "text": "This little guy... is about to have a really bad day. And I didn't animate him. Claude did. Every shot in this video was built in Blender... by code that Claude wrote. I've never done 3D animation in my life. In this video I'm going to show you exactly how I made a Zack D. Films\u2013style Short. Every prompt. Every setting. And, honestly, every mistake. Because there were a lot of them. And no, there's no paid course at the end. Everything is free, and it's all in the description.",
+  "words": 90,
+  "seconds": 37.45,
+  "starts_at": 4.0
+ },
+ {
+  "id": "01",
+  "title": "01 \u00b7 Why these videos work (0:35\u20131:40)",
+  "text": "If you haven't seen these... Zack D. Films has almost thirty million subscribers, and over eighty-four billion views. Billion, with a B. And every single video follows the same simple recipe. One question. Like, \"why doesn't honey go bad?\" A hook in the first two seconds that makes you go... wait, what? Glossy 3D animation, a calm narrator, and a tiny character you end up feeling sorry for. That's it. Under sixty seconds. Now... I'm not going to copy his videos. That's the fastest way to get your channel demonetized. We're going to copy the style, and make something completely original.",
+  "words": 101,
+  "seconds": 43.45,
+  "starts_at": 43.0
+ },
+ {
+  "id": "02",
+  "title": "02 \u00b7 What you need (1:40\u20132:15)",
+  "text": "Here's everything I used. Claude, for the writing and all the code. The free plan works to start. Blender, which is completely free. Higgsfield, for the voice, the music and the sound effects. The whole Short cost me about eighteen credits. And CapCut, to edit. That's it. No plugins, no terminal, no coding skills. If you can copy and paste... you can do this.",
+  "words": 64,
+  "seconds": 27.27,
+  "starts_at": 87.9
+ },
+ {
+  "id": "03",
+  "title": "03 \u00b7 Step 1: Teach Claude the style (2:15\u20133:05)",
+  "text": "Step one. Before Claude writes anything, I want it to understand the style. So I ask it to break it down into a checklist. The hook, the script length, the narration, the lighting, how often the shot changes, sound, captions. And notice this part. I tell it, straight up: do not copy his videos, his characters or his scripts. That one line matters. It keeps every answer after this pointed at original work. I'm going to paste this checklist into almost every prompt from now on. It's basically our style bible.",
+  "words": 91,
+  "seconds": 39.55,
+  "starts_at": 116.7
+ },
+ {
+  "id": "04",
+  "title": "04 \u00b7 Step 2: Pick a topic (3:05\u20133:45)",
+  "text": "Step two. The topic. I asked for twenty ideas, but with rules. One question. Something everyone has seen in real life. And... this is the secret... it needs a little victim or hero we can animate. That's what makes these videos work. You don't care about osmosis. You care about the tiny germ that's about to get destroyed by it. Claude ranked them by hook strength, and number one was: why doesn't honey ever go bad? Perfect. Everyone has honey. Nobody knows why.",
+  "words": 83,
+  "seconds": 38.97,
+  "starts_at": 157.7
+ },
+ {
+  "id": "05",
+  "title": "05 \u00b7 Step 3: The script, and the fact-check (3:45\u20135:00)",
+  "text": "Step three. The script. And this is where most people go wrong. They just say \"write me a script\". Don't do that. Give it a structure. Mine is: a hook, the simple reason, the science, a twist, a catch... and a tiny ending that loops back. I also told it: a hundred and twenty to a hundred and thirty-five words. That's about fifty seconds. And use three dots wherever the narrator should pause... because AI voices actually pause on those. Then, before I record anything... I make Claude fact-check itself. Every line gets marked true, false, or needs softening. And it caught something. You've probably heard that archaeologists found three-thousand-year-old honey in Egyptian tombs... that you could still eat. That story is everywhere. But it's shakier than people think. So instead, my script just says honey can stay good for years. Even centuries. Still true. Still a great hook. And nobody in the comments can roast me for it.",
+  "words": 159,
+  "seconds": 68.67,
+  "starts_at": 198.2
+ },
+ {
+  "id": "06",
+  "title": "06 \u00b7 Step 4: The shot list (5:00\u20135:45)",
+  "text": "Now we turn words into pictures. I ask Claude for a shot list. For every shot: the line it covers, what's on screen, the camera move... and the one moment that has to land exactly on a word. That last part is my favourite trick. The mold appears right as he says \"mold\". The bee flies in right on \"bees\". It's tiny... but it's what makes it feel professional. And I told it: simple objects only. I'm building this with code, not a Hollywood studio. Eight shots. Two worlds. The kitchen counter... and the microscopic world on top of the honey.",
+  "words": 101,
+  "seconds": 39.08,
+  "starts_at": 268.4
+ },
+ {
+  "id": "07",
+  "title": "07 \u00b7 Step 5: The voice, and the first mistake (5:45\u20136:55)",
+  "text": "Time for the voice. In Higgsfield, I used Seed Audio with the voice called Holden. Calm... documentary... not hype. Tip: listen to three or four voices before you pick. The voice is half the vibe. Then I sped it up to a hundred and ten percent. The raw read was fifty-five seconds. Sped up, it's just under fifty-one. Much more like a Short. And here's my first real mistake. I ran a tool to find the silent parts, and it said the first second and a half was silence. So I planned to cut it. But that \"silence\"... was the narrator saying \"leave bread on the counter\". My hook. The most important line of the whole video. I almost deleted it. The voice just starts really soft, so the tool missed it. So... always listen to the first second yourself. Don't trust the waveform. Once the voice is done, give Claude the word timings and let it fix the shot list, so every cut lands in a pause. CapCut's auto captions will show you those timings for free.",
+  "words": 178,
+  "seconds": 73.45,
+  "starts_at": 308.9
+ },
+ {
+  "id": "08",
+  "title": "08 \u00b7 Step 6: Building it in Blender (6:55\u20138:30)",
+  "text": "Okay. The part everyone's scared of. Blender. I didn't touch a single menu to build these scenes. Claude wrote Python code, and Blender runs it. First, I asked for one file called common dot py. Think of it as the look of the whole film. The lighting, the camera, the colours, and all the reusable stuff... the honey jar, the microbe, the bee. Every shot uses this same file. That's why all eight shots feel like one movie, instead of eight random clips. Then, one prompt per shot. And look at how I describe shot five. I don't just say \"make the microbe shrink\". I say: its colour drains from bright green to dull brown, and its little hairs slow down and droop. I'm describing a feeling. And Claude turns that into animation. This... is how you get emotion out of code. Running it is easy. Open Blender, click the Scripting tab, open the file, and press Run Script. Press F12 for a test frame. When you're happy, render the full animation. Fair warning... on my basic computer, the full Short took about three hours to render. A gaming graphics card would be way faster.",
+  "words": 195,
+  "seconds": 85.4,
+  "starts_at": 383.9
+ },
+ {
+  "id": "09",
+  "title": "09 \u00b7 Step 7: Everything that went wrong (8:30\u201310:05)",
+  "text": "Now... the honest part. My first renders were bad. Like, really bad. Here's what I learned. Don't just say \"it looks wrong\". Give Claude three things: a screenshot, what you expected... and what you actually see. Mistake number one. My microbe... had no body. Just hairs. Floating around. Kind of horrifying, honestly. Instead of letting Claude guess, I asked it to prove where the bug was, with a tiny test script. And it found it. One Blender command, that was supposed to just fix the size... was also secretly moving the body to double its position. Right off screen. One line fixed it. Mistake two. The honey in the jar looked black. Like motor oil. Turns out the glass jar was casting a full shadow onto the honey. Real glass lets light through... Blender's glass didn't. Turn the jar's shadow off... and it glows. Three. A big white rectangle reflected on the honey. That was the light itself, showing up in the reflection. Hidden. And then... a bunch of small ones. Honey that looked like cola. Background lights that looked like snow. Grey sugar. Mold that looked like little rocks. And water drops that were supposed to be the whole point of a shot... and you couldn't even see them. Every one of those took one or two prompts to fix. Seriously, this is the real skill. Not writing the perfect prompt the first time... but knowing how to describe what's wrong.",
+  "words": 242,
+  "seconds": 93.02,
+  "starts_at": 470.8
+ },
+ {
+  "id": "10",
+  "title": "10 \u00b7 Step 8: Sound design (10:05\u201310:55)",
+  "text": "Sound is the secret weapon here. Mute a Zack D. video and it loses half its magic. I asked Claude: here's my shot list... where would a pro sound designer add effects? It gave me eleven, with exact timings. A squishy plop when the microbe lands. A little slurp when the water gets pulled out. A dry crackle when it shrivels. A bee buzzing past. And a satisfying click when the lid closes. Then I generated each one in Higgsfield, about half a credit each. And a soft music bed underneath... with the volume pushed down whenever the narrator talks. The voice is always the star.",
+  "words": 106,
+  "seconds": 46.97,
+  "starts_at": 565.3
+ },
+ {
+  "id": "11",
+  "title": "11 \u00b7 Step 9: Editing in CapCut (10:55\u201311:40)",
+  "text": "Last step. CapCut. Start a new project in vertical, nine by sixteen. Drop in the eight shots, in order. Put the voice on top, at one point one times speed. Line up each cut with the pauses. Music and sound effects go on their own tracks. Then auto captions, in a big bold font, two or three words at a time... and I highlight the key words in honey gold. And one little trick. A tiny bit of film grain. It makes the three D look less... perfect. Less like a computer made it. Export in full HD, vertical. Done.",
+  "words": 86,
+  "seconds": 37.94,
+  "starts_at": 613.8
+ },
+ {
+  "id": "12",
+  "title": "12 \u00b7 The reveal + outro (11:40\u201312:30)",
+  "text": "That's it. That's the whole thing. A few hours of prompting, about three hours of rendering... and zero 3D skills. Is it exactly like Zack D.? No. He has years of real animation experience, and it shows. But this is a real, original Short... that I can actually post. And the next one will be faster, because the style file is already done. Every prompt I used is in the description. Completely free. If you make one, tag me. I genuinely want to see what you build. And... keep the lid on.",
+  "words": 90,
+  "seconds": 39.46,
+  "starts_at": 706.2
+ }
+]
