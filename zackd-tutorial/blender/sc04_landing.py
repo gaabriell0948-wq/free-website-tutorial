@@ -30,7 +30,7 @@ ring.scale = (0, 0, 0)
 key(ring, "scale", sec(1.2))
 ring.scale = (2.2, 2.2, 0.08)
 key(ring, "scale", sec(1.6))
-ring.scale = (2.6, 2.6, 0.0)
+ring.scale = (0, 0, 0)
 key(ring, "scale", sec(2.3))
 
 # the panic: hairs thrash after landing
@@ -43,21 +43,22 @@ for i, h in enumerate(hairs):
 # water being pulled out
 rnd = random.Random(4)
 water = mat_water()
-for i in range(26):
-    st = rnd.uniform(3.2, 5.6)
+for i in range(34):
+    st = rnd.uniform(3.2, 5.8)
     ang = rnd.uniform(0, 2 * math.pi)
-    start = (math.cos(ang) * 0.18, math.sin(ang) * 0.18, 0.2 + rnd.uniform(-0.05, 0.2))
-    d = sphere(start, rnd.uniform(0.03, 0.06), water, seg=16, name=f"Drop{i}")
+    # start just OUTSIDE the skin so we see each drop squeeze out
+    start = (math.cos(ang) * 0.36, math.sin(ang) * 0.36, 0.15 + rnd.uniform(0.0, 0.25))
+    d = sphere(start, rnd.uniform(0.045, 0.075), water, seg=16, name=f"Drop{i}")
     d.scale = (0, 0, 0)
     key(d, "scale", sec(st))
     d.scale = (1, 1, 1.3)
     key(d, "scale", sec(st + 0.15))
     key(d, "location", sec(st))
-    d.location = (math.cos(ang) * rnd.uniform(0.8, 1.6), math.sin(ang) * rnd.uniform(0.8, 1.6), -0.05)
-    key(d, "location", sec(st + 0.8))
-    key(d, "scale", sec(st + 0.7))
-    d.scale = (0, 0, 0)
-    key(d, "scale", sec(st + 0.85))
+    d.location = (math.cos(ang) * rnd.uniform(0.7, 1.1), math.sin(ang) * rnd.uniform(0.7, 1.1), 0.04)
+    key(d, "location", sec(st + 0.9))     # slide down onto the honey...
+    key(d, "scale", sec(st + 1.0))
+    d.scale = (1.4, 1.4, 0.0)              # ...and soak in
+    key(d, "scale", sec(st + 1.3))
 
 # microbe starts losing water: slight shrink
 m.scale = (1, 1, 1)
