@@ -121,14 +121,14 @@ Our 8 shots:
 
 | # | Time | Line | Picture |
 |---|---|---|---|
-| 1 | 0.0–8.8 | Bread… mold… honey… centuries | Bread grows mold → pan to honey jar → time-lapse |
-| 2 | 8.8–13.4 | to a bacterium, honey is a trap | Swoop down to a microbe drifting over a honey "landscape" |
-| 3 | 13.4–17.8 | 80% sugar, <20% water | Orbit through sugar crystals; blue water drops light up |
-| 4 | 17.8–24.2 | microbe lands… pulling the water out | Microbe lands with a plop; water droplets get sucked out |
-| 5 | 24.2–31.4 | osmosis… shrivels… multiply | Close-up: it wrinkles, browns, tries to bud, fails |
-| 6 | 31.4–39.8 | backup… acidic… bees… peroxide | Acid glow pulse, a bee flies through, fizzing bubbles |
-| 7 | 39.8–47.4 | one catch… water from the air… spoil | Lid off, humid air drifts in, honey goes pale and moldy |
-| 8 | 47.4–50.6 | So… keep the lid on | Lid drops in and twists shut |
+| 1 | 0.0–9.9 | Bread… mold… honey… centuries | Bread grows mold → pan to honey jar → time-lapse |
+| 2 | 9.9–14.5 | to a bacterium, honey is a trap | Swoop down to a microbe drifting over a honey "landscape" |
+| 3 | 14.5–18.9 | 80% sugar, <20% water | Orbit through sugar crystals; blue water drops light up |
+| 4 | 18.9–25.3 | microbe lands… pulling the water out | Microbe lands with a plop; water droplets get sucked out |
+| 5 | 25.3–32.5 | osmosis… shrivels… multiply | Close-up: it wrinkles, browns, tries to bud, fails |
+| 6 | 32.5–40.9 | backup… acidic… bees… peroxide | Acid glow pulse, a bee flies through, fizzing bubbles |
+| 7 | 40.9–48.5 | one catch… water from the air… spoil | Lid off, humid air drifts in, honey goes pale and moldy |
+| 8 | 48.5–51.7 | So… keep the lid on | Lid drops in and twists shut |
 
 ---
 
@@ -138,7 +138,9 @@ In Higgsfield → Audio → **Seed Audio 1.0**, voice **"Holden"** (calm male). 
 
 Tip to show on screen: listen to 3–4 voices first. You want "documentary calm", not "YouTube hype".
 
-Then in the edit we **cut the silence at the start and speed it to 110%** (`atempo=1.1`). The raw read is 55 s; at 1.1× it's 50 s and feels like a Short.
+Then in the edit we **speed it to 110%** (`atempo=1.1`). The raw read is 55.6 s; at 1.1× it's 50.6 s and feels like a Short.
+
+⚠️ **Real mistake we made (show this!):** a silence-detector said the first 1.4 s was silent, so we planned to trim it. That would have **cut the hook line** "Leave bread on the counter". The voice simply starts softly. Always *listen* to the first second yourself before trimming anything.
 
 ---
 
@@ -148,8 +150,7 @@ Your shot list was a guess. Now fix it to the actual audio.
 
 ```text
 Here are the word timestamps from my voiceover (in seconds).
-I'm cutting the first 1.2 s and playing it at 1.1x speed, so final time =
-(t - 1.2) / 1.1.
+I'm playing it at 1.1x speed, so final time = t / 1.1.
 Update the shot list so every cut lands in a pause between sentences,
 and give me the exact final-timeline second for each "must land" moment.
 
@@ -257,6 +258,8 @@ Our other real fixes (each one is a great 10-second "before/after" in the edit):
 | Big white rectangle reflected in the honey | "There's a white rectangle reflected on the honey floor. Remove it but keep the shiny look." | Hide the light's reflection (`visible_glossy = False`) |
 | Background dots looked like snow, not dreamy bokeh | "Make the background lights blurry and dreamy like a real macro lens." | f-stop 0.6, fewer and dimmer lights |
 | Sugar cubes looked grey | "The sugar looks grey and dirty. Make it bright white and crystal-like." | Whiter, slight glow, less transmission |
+| Narration hook almost deleted | "Is there really 1.2 s of silence at the start? Check the loudness of each 0.3 s." | No: the voice starts at 0.0 s. Stopped trimming, made shot 1 1.1 s longer |
+| Water being 'pulled out' was invisible | "I can't see the water leaving the microbe, and that's the whole point of the shot." | Drops start just outside the skin, slide onto the honey and soak in |
 | Wide shot cut off the bread | "In the last frame the bread is cut off on the left. Fit both objects in a 9:16 frame." | Moved objects closer, pulled the camera back |
 | Mold looked like pebbles | "The mold looks like rocks. Make it flatter, fuzzier, more spots." | 160 tiny flat sheen spots instead of 70 balls |
 
@@ -276,17 +279,17 @@ The SFX prompts we used (Higgsfield → Mirelo SFX, about 0.5 credits each):
 
 | Sound | Prompt | At |
 |---|---|---|
-| Mold | soft squelchy mold growing, small organic pops and gurgles | 0.6 s |
-| Time-lapse | fast time-lapse ticking clock whoosh, time passing quickly | 6.4 s |
-| Swoop | soft airy cinematic whoosh, fast camera swoop downward | 8.7 s |
-| Trap sting | low ominous soft swell, suspense sting, subtle | 11.6 s |
-| Landing | small wet squishy plop, tiny creature landing in thick sticky honey | 19.0 s |
-| Water out | tiny water droplets being sucked out, gentle wet slurping and dripping, cartoon microscopic | 21.0 s |
-| Shrivel | something slowly shriveling and drying up, crinkling dry leaf crackle, deflating squeak | 25.8 s |
-| Bud pop | tiny soft bubble pop, cute | 30.3 s |
-| Bee | single honeybee buzzing flying past from left to right, doppler fly-by | 34.4 s |
-| Fizz | fine fizzing bubbles, soft carbonation hiss, close up | 37.0 s |
-| Lid | metal jar lid placed on glass jar and twisted shut, satisfying click | 48.3 s |
+| Mold | soft squelchy mold growing, small organic pops and gurgles | 1.7 s |
+| Time-lapse | fast time-lapse ticking clock whoosh, time passing quickly | 7.5 s |
+| Swoop | soft airy cinematic whoosh, fast camera swoop downward | 9.8 s |
+| Trap sting | low ominous soft swell, suspense sting, subtle | 12.7 s |
+| Landing | small wet squishy plop, tiny creature landing in thick sticky honey | 20.1 s |
+| Water out | tiny water droplets being sucked out, gentle wet slurping and dripping, cartoon microscopic | 22.1 s |
+| Shrivel | something slowly shriveling and drying up, crinkling dry leaf crackle, deflating squeak | 26.9 s |
+| Bud pop | tiny soft bubble pop, cute | 31.4 s |
+| Bee | single honeybee buzzing flying past from left to right, doppler fly-by | 35.5 s |
+| Fizz | fine fizzing bubbles, soft carbonation hiss, close up | 38.1 s |
+| Lid | metal jar lid placed on glass jar and twisted shut, satisfying click | 49.4 s |
 
 Music (ElevenLabs Music v2.5, instrumental, 52 s, about 7.5 credits):
 

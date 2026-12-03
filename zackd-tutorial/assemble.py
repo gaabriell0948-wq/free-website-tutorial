@@ -16,7 +16,7 @@ RENDERS, OUT = sys.argv[1], sys.argv[2]
 WORK = os.path.join(os.path.dirname(os.path.abspath(OUT)), "_work")
 os.makedirs(WORK, exist_ok=True)
 
-TRIM, SPEED = 1.2, 1.1          # seconds of lead silence to cut, tempo factor
+TRIM, SPEED = 0.0, 1.1          # narration starts at 0.0 s (check! don't cut the hook), tempo factor
 SHOTS = ["sc01", "sc02", "sc03", "sc04", "sc05", "sc06", "sc07", "sc08"]
 
 
@@ -32,7 +32,7 @@ def run(cmd):
 
 # ---------------------------------------------------------------- 1. voiceover
 vo = os.path.join(WORK, "vo.wav")
-run(["ffmpeg", "-y", "-loglevel", "error", "-ss", str(TRIM), "-i", os.path.join(AUD, "voiceover.wav"),
+run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(AUD, "voiceover.wav"),
      "-af", f"atempo={SPEED},highpass=f=70,acompressor=threshold=-18dB:ratio=3:attack=5:release=80,loudnorm=I=-16:TP=-1.5",
      "-ar", "48000", vo])
 
@@ -57,8 +57,6 @@ for line in open(os.path.join(AUD, "voiceover_word_timings.txt")):
     if w.startswith("<"):
         continue
     words.append([float(a), float(b), w.split("(")[0]])
-words[0][0] = 1.39          # aligner squeezed the first words into the lead silence
-words[1][0] = max(words[1][0], 1.6)
 DISPLAY = {"eighty": "80%", "twenty": "20%", "percent": None, "it's": "it's", "that's": "that's",
            "there's": "there's"}
 chunks, cur = [], []
@@ -111,16 +109,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 # ---------------------------------------------------------------- 4. audio mix
 SFX = [  # (file, start seconds on final timeline, volume)
-    ("sfx_mold", 0.6, 0.35), ("sfx_timelapse", 6.4, 0.5), ("sfx_whoosh", 8.7, 0.6),
-    ("sfx_sting", 11.6, 0.45), ("sfx_plop", 19.0, 0.8), ("sfx_slurp", 21.0, 0.6),
-    ("sfx_slurp", 24.2, 0.45), ("sfx_shrivel", 25.8, 0.6), ("sfx_shrivel", 27.6, 0.4),
-    ("sfx_pop", 30.3, 0.8), ("sfx_bee", 34.4, 0.55), ("sfx_fizz", 37.0, 0.45),
-    ("sfx_fizz", 38.6, 0.35), ("sfx_sting", 40.0, 0.35), ("sfx_mold", 45.6, 0.5),
-    ("sfx_lid", 48.3, 0.9),
+    ("sfx_mold", 1.7, 0.35), ("sfx_timelapse", 7.5, 0.5), ("sfx_whoosh", 9.8, 0.6),
+    ("sfx_sting", 12.7, 0.45), ("sfx_plop", 20.1, 0.8), ("sfx_slurp", 22.1, 0.6),
+    ("sfx_slurp", 25.3, 0.45), ("sfx_shrivel", 26.9, 0.6), ("sfx_shrivel", 28.7, 0.4),
+    ("sfx_pop", 31.4, 0.8), ("sfx_bee", 35.5, 0.55), ("sfx_fizz", 38.1, 0.45),
+    ("sfx_fizz", 39.7, 0.35), ("sfx_sting", 41.1, 0.35), ("sfx_mold", 46.7, 0.5),
+    ("sfx_lid", 49.4, 0.9),
 ]
 inputs = ["-i", vo, "-i", os.path.join(AUD, "music.mp3")]
-fc = ["[1:a]volume=0.22,afade=t=out:st=49.6:d=1.2[mus]",
-      "[0:a]asplit=2[vo][vokey]",
+fc = ["[1:a]volume=0.22,apad,afade=t=out:st=50.4:d=1.3[mus]",
+      "[0:a]apad,asplit=2[vo][vokey]",
       "[mus][vokey]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[duck]"]
 mix = ["[vo]", "[duck]"]
 for i, (name, st, vol) in enumerate(SFX):
@@ -132,11 +130,11 @@ for i, (name, st, vol) in enumerate(SFX):
 fc.append("".join(mix) + f"amix=inputs={len(mix)}:normalize=0,alimiter=limit=0.95[aout]")
 mixwav = os.path.join(WORK, "mix.wav")
 run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(fc),
-     "-map", "[aout]", "-t", "50.6", "-ar", "48000", mixwav])
+     "-map", "[aout]", "-t", "51.75", "-ar", "48000", mixwav])
 
 # ---------------------------------------------------------------- 5. final
 run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", mixwav,
      "-vf", f"noise=alls=4:allf=t,ass={ass}",
      "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p",
-     "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT])
+     "-c:a", "aac", "-b:a", "192k", "-t", "51.7", "-movflags", "+faststart", OUT])
 print("done ->", OUT)
