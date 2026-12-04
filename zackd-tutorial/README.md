@@ -12,6 +12,7 @@ Everything behind the tutorial video *"I made a Zack D. Films–style Short with
 | `blender/sc01…sc08_*.py` | One Blender script per shot |
 | `audio/` | AI voiceover (Higgsfield "Holden"), word timings, music bed, 11 sound effects |
 | `assemble.py` | Stitches frames + voice + music + SFX + captions into the final MP4 |
+| `seo/` | Upload pack: thumbnails, title + description + tags (`YOUTUBE_SEO.md`), free prompt PDF, caption file |
 | `tutorial_video/` | Builds the full 12-minute tutorial video (16:9): animated prompt windows, code, before/after renders, captions, music + SFX |
 | `tutorial_video/assets/try1_*.png` | Real "TRY 1" renders of each bug (re-rendered with the bug put back) for the before/after section |
 | `audio/tutorial_music_bed.mp3` | 3-minute lo-fi bed under the tutorial narration (Higgsfield, ElevenLabs Music) |

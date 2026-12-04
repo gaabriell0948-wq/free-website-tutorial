@@ -258,6 +258,8 @@ Tone: a real person showing a friend what they figured out. Curious, a bit surpr
 
 ## Description box (paste into YouTube)
 
+> The final, SEO-ready description (with chapter times that match the finished video and the PDF link) is in `seo/YOUTUBE_SEO.md`. The draft below is kept for reference.
+
 ```
 I made a Zack D. Films–style 3D Short using Claude + free Blender, with zero 3D experience.
 Every prompt I used (free, no email needed): [link to PROMPTS.md or a Google Doc copy]
