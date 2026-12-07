@@ -31,7 +31,7 @@ const fetchJson = <T,>(file: string): Promise<T> =>
     return r.json() as Promise<T>;
   });
 
-const loadGeoData = (): Promise<GeoData> => {
+export const loadGeoData = (): Promise<GeoData> => {
   cache ??= Promise.all([
     fetchJson<FeatureCollection<Polygon | MultiPolygon, CountryProps>>('geo/countries-50m.json'),
     fetchJson<FeatureCollection<Polygon | MultiPolygon, {id: string}>>('geo/outlines-50m.json'),

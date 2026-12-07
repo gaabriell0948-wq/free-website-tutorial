@@ -1,8 +1,11 @@
 # ai-map-animation
 
-A Remotion + React + TypeScript + D3-geo project that renders the 35-second
-vertical map documentary **"Why Africa Is Much Bigger Than You Think"**
-(1080 × 1920, 30 fps, 1,050 frames), built from the script and storyboard.
+A Remotion + React + TypeScript + D3-geo project that renders 35-second
+vertical map documentaries (1080 × 1920, 30 fps, 1,050 frames):
+
+- **"Why Africa Is Much Bigger Than You Think"** (`AfricaTrueSize`)
+- **"Why Most Australians Live Near the Coast"** (`AustraliaCoast`): see
+  [Australia film](#australia-film) and `docs/australia-storyboard.md`
 
 ## Commands
 
@@ -11,6 +14,9 @@ npm install            # dependencies
 npm run dev            # Remotion Studio preview (http://localhost:3000)
 npm run render         # final MP4 with mastered sound → out/africa-true-size.mp4
 npm run render:preview # half-resolution MP4 with sound → out/preview.mp4
+npm run render:final   # full-quality Africa export → out/africa-map-animation.mp4
+npm run render:australia-preview # Australia, half resolution → out/australia-preview.mp4
+npm run render:australia         # Australia, full quality → out/australia-coast.mp4
 npm run still          # one PNG frame → out/still.png
 node scripts/stills.mjs 30 600 1000   # several PNG frames → out/stills/
 npm run typecheck      # TypeScript check
@@ -24,6 +30,8 @@ Two compositions are registered:
 | `AfricaTrueSize` | Final, clean export |
 | `AfricaTrueSize-Preview` | Same film with safe zones, timecode, scene name and the voiceover line on screen |
 | `Soundtrack-Only` | Audio only on a black frame, for fast mix checks |
+| `AustraliaCoast` | Australia film, final export |
+| `AustraliaCoast-Preview` | Australia film with guides |
 
 ## How it is built
 
@@ -111,3 +119,28 @@ the start and end times in `src/config/voiceover-timing.ts` to match.
 `remotion.config.ts` uses a preinstalled Chrome Headless Shell at
 `/opt/pw-browsers/chromium_headless_shell` if one exists. You can also set
 `REMOTION_BROWSER`. Otherwise Remotion downloads its own browser.
+
+## Australia film
+
+"Why Most Australians Live Near the Coast" is a separate composition built
+on the same system: `MapStage`, `BaseMap` and `TerrainOverlay`,
+`HighlightShape` (draw-on outline), `Headline`/`Kicker`, `Odometer`,
+`GeoLabel`, the film grain, vignette and opening reveal, the monotone-spline
+camera (now shared as `src/lib/camera-rig.ts`), the synthesised sound
+library and the mastering chain. Its own code lives in `src/australia/`;
+nothing in the Africa film's timing, camera or overlays was changed.
+
+- **Narration and storyboard:** `docs/australia-storyboard.md` (85 words,
+  six scenes, with every figure's source).
+- **Voiceover:** `scripts/build-voiceover.py --script australia` writes
+  `public/audio/vo-australia/` and `src/australia/voiceover-timing.ts`.
+- **The 50 km coastal strip is measured, not drawn by eye.**
+  `npm run data:australia` rasterises the Natural Earth 1:50m coastline at
+  1 km in Australian Albers (equal-area), runs an exact Euclidean distance
+  transform and contours the 50 km line into `public/geo/australia/
+  inland-50km.json`. Result: the strip covers 11.1% of Australia's land
+  (`coast-stats.json`); the raster land area matches the vector polygon to
+  within 0.001%. ABS figures put about 85% of people inside that strip.
+- **Projection:** Equal Earth throughout, so the strip and the interior are
+  shown at their true relative areas. City circles have area proportional to
+  ABS 2024 capital-city populations.

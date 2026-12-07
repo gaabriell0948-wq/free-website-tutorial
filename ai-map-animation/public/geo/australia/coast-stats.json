@@ -1,0 +1,20 @@
+{
+  "method": "Natural Earth 1:50m coastline, 1 km raster in Australian Albers (EPSG:3577 parameters), exact Euclidean distance transform",
+  "bandKm": 50,
+  "landKm2": 7706068,
+  "landKm2Vector": 7706037,
+  "coastalStripKm2": 856128,
+  "coastalStripShareOfLand": 0.111,
+  "inlandPolygonKm2": 6851996,
+  "distanceToCoastKm": {
+    "Sydney": 7,
+    "Melbourne": 11,
+    "Brisbane": 18,
+    "Perth": 12,
+    "Adelaide": 9,
+    "Hobart": 0,
+    "Darwin": 0,
+    "Canberra": 113,
+    "AliceSprings": 902
+  }
+}

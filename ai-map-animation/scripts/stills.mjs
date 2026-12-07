@@ -1,5 +1,6 @@
 // Renders key storyboard frames as PNG stills (bundles once).
 // Usage: node scripts/stills.mjs [frame ...]   → out/stills/frame-XXXX.png
+// Env: COMPOSITION (default AfricaTrueSize-Preview), SCALE (0.5), OUT_DIR (out/stills).
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -14,9 +15,10 @@ const id = process.env.COMPOSITION ?? 'AfricaTrueSize-Preview';
 
 const serveUrl = await bundle({entryPoint: path.join(root, 'src/index.ts')});
 const composition = await selectComposition({serveUrl, id, browserExecutable: browser});
-fs.mkdirSync(path.join(root, 'out/stills'), {recursive: true});
+const outDir = path.join(root, process.env.OUT_DIR ?? 'out/stills');
+fs.mkdirSync(outDir, {recursive: true});
 for (const frame of list) {
-  const output = path.join(root, 'out/stills', `frame-${String(frame).padStart(4, '0')}.png`);
+  const output = path.join(outDir, `frame-${String(frame).padStart(4, '0')}.png`);
   await renderStill({composition, serveUrl, frame, output, browserExecutable: browser, scale: Number(process.env.SCALE ?? 0.5)});
   console.log('wrote', path.relative(root, output));
 }

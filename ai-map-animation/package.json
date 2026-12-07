@@ -5,6 +5,7 @@
   "description": "Remotion + D3-geo vertical map animation: Why Africa Is Much Bigger Than You Think",
   "scripts": {
     "data": "node scripts/build-geodata.mjs",
+    "data:australia": "node scripts/build-australia-geodata.mjs",
     "dev": "remotion studio",
     "preview": "remotion studio",
     "typecheck": "tsc --noEmit",
@@ -13,6 +14,8 @@
     "render:final": "remotion render AfricaTrueSize out/africa-map-animation.raw.mp4 --codec=h264 --crf=16 --x264-preset=slow --jpeg-quality=95 --color-space=bt709 --pixel-format=yuv420p --audio-bitrate=320k && node scripts/master-audio.mjs out/africa-map-animation.raw.mp4 out/africa-map-animation.mp4",
     "render:preview": "remotion render AfricaTrueSize out/preview.raw.mp4 --codec=h264 --scale=0.5 --crf=26 && node scripts/master-audio.mjs out/preview.raw.mp4 out/preview.mp4",
     "render:audio": "remotion render Soundtrack-Only out/soundtrack.raw.wav --codec=wav && node scripts/master-audio.mjs out/soundtrack.raw.wav out/soundtrack.wav",
+    "render:australia": "remotion render AustraliaCoast out/australia-coast.raw.mp4 --codec=h264 --crf=16 --x264-preset=slow --jpeg-quality=95 --color-space=bt709 --pixel-format=yuv420p --audio-bitrate=320k && node scripts/master-audio.mjs out/australia-coast.raw.mp4 out/australia-coast.mp4",
+    "render:australia-preview": "remotion render AustraliaCoast out/australia-preview.raw.mp4 --codec=h264 --scale=0.5 --crf=26 --pixel-format=yuv420p && node scripts/master-audio.mjs out/australia-preview.raw.mp4 out/australia-preview.mp4",
     "sfx": "node scripts/build-sfx.mjs",
     "voiceover": "python3 scripts/build-voiceover.py"
   },
@@ -30,6 +33,7 @@
     "@types/geojson": "^7946.0.16",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "d3-contour": "4.0.2",
     "topojson-client": "^3.1.0",
     "topojson-server": "^3.0.1",
     "typescript": "5.9.3"

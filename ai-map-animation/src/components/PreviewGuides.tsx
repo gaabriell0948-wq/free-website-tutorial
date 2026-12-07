@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {VOICEOVER} from '../config/script';
+import {VOICEOVER, type VoiceoverLine} from '../config/script';
 import {FONTS} from '../config/theme';
 import {SCENES} from '../config/timeline';
 import {SAFE} from '../config/video';
@@ -9,12 +9,16 @@ import {SAFE} from '../config/video';
  * Preview-only overlay: safe-zone frame, scene name, timecode and the
  * voiceover line that should be playing. Not shown in the final render.
  */
-export const PreviewGuides: React.FC = () => {
+export const PreviewGuides: React.FC<{
+  /** Defaults to the Africa film; other compositions pass their own. */
+  scenes?: Record<string, {from: number; to: number}>;
+  voiceover?: VoiceoverLine[];
+}> = ({scenes = SCENES, voiceover = VOICEOVER}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const scene = Object.entries(SCENES).find(([, s]) => frame >= s.from && frame < s.to)?.[0] ?? '';
-  const line = VOICEOVER.find((l) => t >= l.from && t < l.to);
+  const scene = Object.entries(scenes).find(([, s]) => frame >= s.from && frame < s.to)?.[0] ?? '';
+  const line = voiceover.find((l) => t >= l.from && t < l.to);
   return (
     <AbsoluteFill style={{pointerEvents: 'none', fontFamily: FONTS.body}}>
       <div
