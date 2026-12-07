@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "still": "remotion still AfricaTrueSize out/still.png --frame=870",
     "render": "remotion render AfricaTrueSize out/africa-true-size.raw.mp4 --codec=h264 && node scripts/master-audio.mjs out/africa-true-size.raw.mp4 out/africa-true-size.mp4",
+    "render:final": "remotion render AfricaTrueSize out/africa-map-animation.raw.mp4 --codec=h264 --crf=16 --x264-preset=slow --jpeg-quality=95 --color-space=bt709 --pixel-format=yuv420p --audio-bitrate=320k && node scripts/master-audio.mjs out/africa-map-animation.raw.mp4 out/africa-map-animation.mp4",
     "render:preview": "remotion render AfricaTrueSize out/preview.raw.mp4 --codec=h264 --scale=0.5 --crf=26 && node scripts/master-audio.mjs out/preview.raw.mp4 out/preview.mp4",
     "render:audio": "remotion render Soundtrack-Only out/soundtrack.raw.wav --codec=wav && node scripts/master-audio.mjs out/soundtrack.raw.wav out/soundtrack.wav",
     "sfx": "node scripts/build-sfx.mjs",
