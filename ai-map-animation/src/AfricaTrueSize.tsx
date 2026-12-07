@@ -1,5 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Soundtrack} from './audio/Soundtrack';
 import {BaseMap, TerrainOverlay} from './components/BaseMap';
 import {FilmGrain, PaperTexture, Vignette} from './components/Effects';
 import {useFonts} from './components/FontGate';
@@ -25,15 +26,17 @@ import {RevealScreen} from './overlays/S10Reveal';
 export type AfricaTrueSizeProps = {
   /** Show safe zones, timecode and the voiceover line (preview only). */
   showGuides: boolean;
+  /** Include voiceover, music and sound effects. */
+  withAudio?: boolean;
 };
 
 /** "Why Africa Is Much Bigger Than You Think" — 35 s, 1080 × 1920. */
-export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides}) => {
+export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides, withAudio = true}) => {
   useFonts();
   const frame = useCurrentFrame();
   const {width, height} = useVideoConfig();
   const data = useGeoData();
-  if (!data) return null;
+  if (!data) return withAudio ? <Soundtrack /> : null;
 
   const camera = cameraAt(frame);
   const style = mapStyleAt(frame);
@@ -97,6 +100,7 @@ export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides}) => {
       <Vignette />
       <FilmGrain />
       {showGuides && <PreviewGuides />}
+      {withAudio && <Soundtrack />}
     </AbsoluteFill>
   );
 };

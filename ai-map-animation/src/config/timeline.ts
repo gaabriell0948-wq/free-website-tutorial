@@ -1,4 +1,8 @@
 import {sec} from './video';
+import {VO_TIMING} from './voiceover-timing';
+
+/** Spoken-word cues measured from the generated voiceover (seconds). */
+const VO = VO_TIMING.cues;
 
 /** Storyboard scenes, in frames ([from, to) at 30 fps). */
 export const SCENES = {
@@ -19,17 +23,19 @@ export type SceneName = keyof typeof SCENES;
 /** Hook camera beat: arrival over Russia, before easing down to Africa. */
 export const HOOK_RUSSIA = sec(1.4);
 
-/** Word-level cues inside the voiceover. */
+/** Word-level cues. Spoken-word cues come from the voiceover timing, so
+ *  the visuals stay locked to the narration if it is regenerated. */
 export const CUES = {
   hookBigger: sec(1.2),
-  hookLie: sec(2.3),
-  numbersRussia: sec(5.6),
+  hookLie: sec(VO.hookLie),
+  numbersRussia: sec(VO.numbersRussia),
+  sixtyFour: sec(VO.sixtyFour),
   morphStart: sec(27),
   morphEnd: sec(28.2),
   russiaLift: sec(28.2),
   russiaLand: sec(30.2),
   revealPause: sec(31),
-  canada: sec(32.4),
-  india: sec(33.2),
-  finalHeadline: sec(33.9),
+  canada: sec(VO.canada),
+  india: sec(VO.india),
+  finalHeadline: sec(VO.finalHeadline),
 } as const;

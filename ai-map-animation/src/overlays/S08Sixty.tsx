@@ -4,7 +4,7 @@ import {GeoMarker} from '../components/GeoLabel';
 import {GeoParallel} from '../components/GeoParallel';
 import {Headline} from '../components/Headline';
 import {COLORS, FONTS} from '../config/theme';
-import {SCENES} from '../config/timeline';
+import {CUES, SCENES} from '../config/timeline';
 import {sec} from '../config/video';
 import {useMap} from '../lib/map-context';
 import {ramp, smooth, window} from '../lib/track';
@@ -29,8 +29,9 @@ const groundSquare = (lon: number, lat: number) => {
 
 const SQUARE_AT = {lon: 46, lat: 60};
 const SQUARE = groundSquare(SQUARE_AT.lon, SQUARE_AT.lat);
-const GROW_FROM = SCENES.sixty.from + sec(2.0);
-const GROW_TO = SCENES.sixty.from + sec(2.9);
+// The square grows into "four times" as the word is spoken.
+const GROW_FROM = CUES.sixtyFour - sec(0.5);
+const GROW_TO = CUES.sixtyFour + sec(0.4);
 
 export const SixtyGeo: React.FC = () => {
   const f = useCurrentFrame();
@@ -107,7 +108,7 @@ export const SixtyScreen: React.FC = () => {
           ×{factor.toFixed(factor > 3.95 ? 0 : 1)}
         </div>
       )}
-      <Headline inFrame={SCENES.sixty.from + sec(2.3)} outFrame={SCENES.sixty.to + 4} y={420} size={150} enter="stamp" tracking={6}>
+      <Headline inFrame={CUES.sixtyFour} outFrame={SCENES.sixty.to + 4} y={420} size={150} enter="stamp" tracking={6}>
         4× TOO BIG
       </Headline>
     </div>

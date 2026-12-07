@@ -9,8 +9,8 @@ vertical map documentary **"Why Africa Is Much Bigger Than You Think"**
 ```bash
 npm install            # dependencies
 npm run dev            # Remotion Studio preview (http://localhost:3000)
-npm run render         # final MP4 → out/africa-true-size.mp4
-npm run render:preview # fast half-resolution MP4 → out/preview.mp4
+npm run render         # final MP4 with mastered sound → out/africa-true-size.mp4
+npm run render:preview # half-resolution MP4 with sound → out/preview.mp4
 npm run still          # one PNG frame → out/still.png
 node scripts/stills.mjs 30 600 1000   # several PNG frames → out/stills/
 npm run typecheck      # TypeScript check
@@ -23,6 +23,7 @@ Two compositions are registered:
 |---|---|
 | `AfricaTrueSize` | Final, clean export |
 | `AfricaTrueSize-Preview` | Same film with safe zones, timecode, scene name and the voiceover line on screen |
+| `Soundtrack-Only` | Audio only on a black frame, for fast mix checks |
 
 ## How it is built
 
@@ -67,9 +68,33 @@ for geometry only.
 
 ## Audio
 
-The project has no audio yet. To add the voiceover and sound effects, put the files
-in `public/` and add `<Audio src={staticFile('voiceover.mp3')} />` in
-`src/AfricaTrueSize.tsx`. `src/config/script.ts` holds the intended voiceover timing.
+The soundtrack is built in Remotion from the same cue constants as the visuals
+(`src/audio/Soundtrack.tsx`), so sound and picture stay locked together.
+
+- **Voiceover:** `public/audio/vo/*.wav`, synthesised offline with
+  [Kokoro-82M](https://github.com/thewh1teagle/kokoro-onnx) (Apache-2.0),
+  voice `af_heart` at 1.1× pace, each line normalised to -16 LUFS.
+  `scripts/build-voiceover.py` fits every line into its storyboard window
+  and writes `src/config/voiceover-timing.ts`. Word cues ("lie", "Russia?",
+  "four", "Canada", "India", "combined") drive the matching visual beats.
+- **Music bed and sound effects:** `public/audio/sfx/*.wav`, synthesised by
+  `scripts/build-sfx.mjs` (deterministic DSP, no samples, no licences).
+  The bed ducks under the voice, cuts to silence before the projection
+  change, and goes silent for the beat before "for Canada and India".
+- **Mastering:** `scripts/master-audio.mjs` runs a peak limiter and a two-pass
+  EBU R128 loudness pass on every render. The result is -14 LUFS integrated
+  with a -1.5 dBTP ceiling, the usual target for TikTok, Reels and Shorts.
+
+```bash
+npm run render:audio   # soundtrack only, mastered → out/soundtrack.wav (~20 s)
+npm run sfx            # rebuild the music bed and effects
+# Rebuild the voiceover (needs kokoro-onnx + soundfile and the two model
+# files from the kokoro-onnx GitHub release "model-files-v1.0"):
+python3 scripts/build-voiceover.py --models /path/to/kokoro --voice af_heart
+```
+
+To use a human voiceover instead, replace the WAVs in `public/audio/vo/` and update
+the start and end times in `src/config/voiceover-timing.ts` to match.
 
 ## Rendering in a container
 

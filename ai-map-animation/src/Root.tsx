@@ -1,6 +1,8 @@
 import React from 'react';
 import {Composition, Folder} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {AfricaTrueSize} from './AfricaTrueSize';
+import {Soundtrack} from './audio/Soundtrack';
 import {DURATION_IN_FRAMES, VIDEO} from './config/video';
 
 const common = {
@@ -17,5 +19,18 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="AfricaTrueSize" {...common} defaultProps={{showGuides: false}} />
     {/* Working preview: safe zones, timecode, scene and voiceover guide. */}
     <Composition id="AfricaTrueSize-Preview" {...common} defaultProps={{showGuides: true}} />
+    {/* Audio only (black frame): fast mix checks with --codec=wav. */}
+    <Composition
+      id="Soundtrack-Only"
+      component={() => (
+        <AbsoluteFill style={{backgroundColor: 'black'}}>
+          <Soundtrack />
+        </AbsoluteFill>
+      )}
+      width={VIDEO.width}
+      height={VIDEO.height}
+      fps={VIDEO.fps}
+      durationInFrames={DURATION_IN_FRAMES}
+    />
   </Folder>
 );
