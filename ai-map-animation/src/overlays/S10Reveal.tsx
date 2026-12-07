@@ -15,7 +15,7 @@ const BAR = {left: 80, width: 920, top: 1404, height: 44};
  */
 export const RevealScreen: React.FC = () => {
   const f = useCurrentFrame();
-  const show = ramp(f, CUES.revealPause + 4, CUES.revealPause + 16);
+  const show = ramp(f, CUES.revealPause + 6, CUES.revealPause + 16);
   if (show <= 0) return null;
   const total = STATS.africaKm2.value;
   const segments = [
@@ -49,7 +49,7 @@ export const RevealScreen: React.FC = () => {
         const el = (
           <div
             key={s.key}
-            style={{position: 'absolute', left: BAR.left + offset, top: BAR.top, width: w * fill, height: BAR.height, background: s.color, borderRadius: 6, boxShadow: `0 0 24px ${s.color}88`}}
+            style={{position: 'absolute', left: BAR.left + offset, top: BAR.top, width: w * fill, height: BAR.height, background: s.color, borderRadius: 6, boxShadow: `0 4px 16px rgba(0,0,0,0.5)`}}
           />
         );
         offset += w;

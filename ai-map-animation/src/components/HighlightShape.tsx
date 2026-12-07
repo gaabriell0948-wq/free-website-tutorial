@@ -33,11 +33,11 @@ export const HighlightShape: React.FC<{
   return (
     <g>
       {style.glow > 0.01 && (
-        <path d={d} fill={color} fillOpacity={0.35 * style.glow} stroke={color} strokeWidth={14} strokeOpacity={0.7 * style.glow} filter="url(#glow)" />
+        <path d={d} fill={color} fillOpacity={0.16 * style.glow} stroke={color} strokeWidth={10} strokeOpacity={0.38 * style.glow} filter="url(#glow)" />
       )}
       <path d={d} fill={color} fillOpacity={style.fill} />
       {bordersD && style.fill > 0.05 && (
-        <path d={bordersD} fill="none" stroke={COLORS.oceanDeep} strokeOpacity={0.35 * style.fill} strokeWidth={0.8} strokeLinejoin="round" />
+        <path d={bordersD} fill="none" stroke={COLORS.oceanDeep} strokeOpacity={0.4 * style.fill} strokeWidth={0.7} strokeLinejoin="round" />
       )}
       {style.line > 0.01 && style.trace > 0.001 && (
         <path
@@ -45,7 +45,7 @@ export const HighlightShape: React.FC<{
           fill="none"
           stroke={color}
           strokeOpacity={style.line}
-          strokeWidth={2.6}
+          strokeWidth={1.8}
           strokeLinejoin="round"
           pathLength={1}
           strokeDasharray={dashed ? '0.004 0.004' : style.trace >= 1 ? undefined : `${style.trace} 1`}

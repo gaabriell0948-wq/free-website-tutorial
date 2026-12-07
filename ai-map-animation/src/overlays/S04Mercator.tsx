@@ -37,7 +37,7 @@ export const RhumbLineGeo: React.FC = () => {
         <path d="M 2 -36 L 22 -4 L 2 -4 Z" fill="#F3E6C8" stroke={COLORS.ink} strokeWidth={2} />
         <path d="M -2 -30 L -20 -4 L -2 -4 Z" fill="#F3E6C8" stroke={COLORS.ink} strokeWidth={2} />
       </g>
-      <GeoLabel lon={-36} lat={30} text="constant compass bearing = straight line" size={30} color={COLORS.ink} weight={600} progress={ramp(f, SCENES.mercator.from + 40, SCENES.mercator.from + 55)} shadow={false} />
+      <GeoLabel lon={-38} lat={42} text="constant compass bearing = straight line" size={30} color={COLORS.ink} weight={600} progress={ramp(f, SCENES.mercator.from + 40, SCENES.mercator.from + 55)} shadow={false} />
     </g>
   );
 };

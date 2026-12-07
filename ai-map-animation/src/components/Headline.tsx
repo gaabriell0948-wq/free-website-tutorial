@@ -47,7 +47,7 @@ export const Headline: React.FC<{
         fontSize: size,
         letterSpacing: tracking,
         lineHeight: 1,
-        textShadow: `0 6px 30px rgba(0,0,0,0.65)${glow ? `, 0 0 40px ${glow}` : ''}`,
+        textShadow: `0 6px 28px rgba(0,0,0,0.7)${glow ? `, 0 0 26px ${glow}55` : ''}`,
         whiteSpace: 'pre',
       }}
     >

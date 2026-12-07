@@ -94,9 +94,9 @@ export const SixtyScreen: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            left: target.x + target.side + 24,
-            top: target.y + target.side / 2,
-            transform: 'translateY(-50%)',
+            left: target.x + target.side / 2,
+            top: target.y + target.side + 8,
+            transform: 'translateX(-50%)',
             fontFamily: FONTS.headline,
             fontSize: 110,
             color: COLORS.text,

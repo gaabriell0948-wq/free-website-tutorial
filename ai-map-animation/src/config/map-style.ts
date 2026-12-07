@@ -1,6 +1,6 @@
 import type {HighlightStyle} from '../components/HighlightShape';
 import {ramp, track, window} from '../lib/track';
-import {CUES, SCENES as S} from './timeline';
+import {CUES, HOOK_RUSSIA, SCENES as S} from './timeline';
 
 export type MapStyle = {
   land: number;
@@ -21,13 +21,17 @@ export const mapStyleAt = (f: number): MapStyle => {
   const pulse = (at: number) => Math.exp(-(((f - at) / 6) ** 2));
 
   const africaFill = track(f, [
-    [0, 1],
+    [0, 0.12],
+    [HOOK_RUSSIA + 4, 0.12],
+    [S.hook.to - 6, 1],
     [S.numbers.from, 1],
     [S.numbers.from + 15, 0.5],
     [S.question.from, 0.5],
     [S.question.from + 12, 0.85],
     [S.mercator.from, 0.85],
-    [S.mercator.from + 15, 0.22],
+    [S.mercator.from + 15, 0.5],
+    [S.mercator.to - 10, 0.5],
+    [S.mercator.to + 10, 0.22],
     [S.stretch.to - 15, 0.22],
     [S.africa.from + 10, 1],
     [S.africa.to - 5, 1],
@@ -36,13 +40,17 @@ export const mapStyleAt = (f: number): MapStyle => {
     [CUES.morphEnd, 0.95],
   ]);
   const russiaFill = track(f, [
-    [0, 1],
+    [0, 0.12],
+    [12, 0.12],
+    [HOOK_RUSSIA, 1],
     [S.numbers.from, 1],
     [S.numbers.from + 15, 0.5],
     [S.question.from, 0.5],
     [S.question.from + 12, 0.85],
     [S.mercator.from, 0.85],
-    [S.mercator.from + 15, 0.22],
+    [S.mercator.from + 15, 0.5],
+    [S.mercator.to - 10, 0.5],
+    [S.mercator.to + 10, 0.22],
     [S.stretch.to - 15, 0.22],
     [S.africa.from + 10, 0.4],
     [S.russia.from, 0.4],
@@ -67,6 +75,9 @@ export const mapStyleAt = (f: number): MapStyle => {
       [S.reveal.from + 20, 0.6],
     ]),
     graticule: track(f, [
+      [0, 0.8],
+      [HOOK_RUSSIA, 0.3],
+      [S.hook.to, 0],
       [S.question.from, 0],
       [S.question.from + 20, 1],
       [S.sixty.to, 1],
@@ -79,7 +90,9 @@ export const mapStyleAt = (f: number): MapStyle => {
       fill: africaFill,
       glow:
         track(f, [
-          [0, 0.55],
+          [0, 0],
+          [HOOK_RUSSIA + 4, 0],
+          [S.hook.to - 4, 0.55],
           [S.numbers.to - 8, 0.55],
           [S.question.from, 0.3],
           [S.africa.from, 0.3],
@@ -91,25 +104,28 @@ export const mapStyleAt = (f: number): MapStyle => {
           [CUES.finalHeadline + 6, 1],
         ]) *
         (1 - sepia),
-      trace: f < S.numbers.from ? 1 : ramp(f, S.numbers.from + 4, S.numbers.from + 40),
+      trace: ramp(f, HOOK_RUSSIA + 2, S.hook.to - 2),
       line: 1 - 0.6 * sepia,
     },
     russia: {
       fill: russiaFill,
       glow:
         (track(f, [
-          [0, 0.5],
-          [S.numbers.to - 8, 0.5],
+          [0, 0],
+          [8, 0],
+          [HOOK_RUSSIA, 0.7],
+          [S.hook.to, 0.45],
+          [S.numbers.to - 8, 0.45],
           [S.question.from, 0.3],
           [S.russia.from, 0.25],
           [S.russia.from + 12, 0.9],
           [S.sixty.to, 0.9],
           [CUES.russiaLift + 10, 0],
         ]) +
-          0.6 * pulse(CUES.hookBigger + 4)) *
+          0.35 * pulse(HOOK_RUSSIA + 2)) *
         (1 - sepia),
-      trace: f < S.russia.from ? 1 : ramp(f, S.russia.from + 2, S.russia.to - 4),
+      trace: f < S.russia.from ? ramp(f, 4, HOOK_RUSSIA + 2) : ramp(f, S.russia.from + 2, S.russia.to - 4),
       line: track(f, [[CUES.russiaLift, 1], [CUES.russiaLift + 20, 0.55]]),
-    },
+    } satisfies HighlightStyle,
   };
 };

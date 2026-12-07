@@ -3,7 +3,7 @@ import {useCurrentFrame} from 'remotion';
 import {GeoLabel} from '../components/GeoLabel';
 import {Headline} from '../components/Headline';
 import {COLORS} from '../config/theme';
-import {CUES, SCENES} from '../config/timeline';
+import {CUES, HOOK_RUSSIA, SCENES} from '../config/timeline';
 import {ramp} from '../lib/track';
 
 /** Geo labels for Africa and Russia (frames relative to the film start). */
@@ -12,8 +12,8 @@ export const ContinentLabelsGeo: React.FC = () => {
   const out = 1 - ramp(f, SCENES.numbers.from, SCENES.numbers.from + 12);
   return (
     <>
-      <GeoLabel lon={20} lat={9} text="AFRICA" font="headline" size={86} progress={ramp(f, 8, 24) * out} />
-      <GeoLabel lon={62} lat={57} text="RUSSIA" font="headline" size={86} progress={ramp(f, 14, 30) * out} />
+      <GeoLabel lon={20} lat={9} text="AFRICA" font="headline" size={86} progress={ramp(f, HOOK_RUSSIA + 22, HOOK_RUSSIA + 38) * out} />
+      <GeoLabel lon={62} lat={57} text="RUSSIA" font="headline" size={86} progress={ramp(f, HOOK_RUSSIA - 10, HOOK_RUSSIA + 6) * out} />
     </>
   );
 };

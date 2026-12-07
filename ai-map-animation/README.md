@@ -38,6 +38,11 @@ Two compositions are registered:
 - **Live distortion.** Tissot circles, the 1,000 km squares and the stretch
   meter are drawn through the actual projection. Their growth is the real
   Mercator distortion, 1 / cos²(latitude), not an illustration.
+- **Look.** Deep navy ocean, charcoal land with a soft drop shadow, a
+  procedural hill-shade texture pinned to the map (it pans and zooms with
+  the land), an atmosphere rim on the equal-area world, golden Africa
+  (`#F2BE45`) and warm orange Russia (`#E86A2E`), thin 0.7 px borders.
+  The 1569 section switches the map to a parchment palette.
 - **Map styling over time.** `src/config/map-style.ts` sets highlight fills, glows,
   outline draw-on, dimming, sepia and glitch at every frame.
 - **Reusable components** (`src/components`): `MapStage`, `BaseMap`,

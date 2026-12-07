@@ -1,6 +1,6 @@
 import {Easing, interpolate} from 'remotion';
 import type {CameraState} from '../lib/projection';
-import {CUES, SCENES} from './timeline';
+import {CUES, HOOK_RUSSIA, SCENES} from './timeline';
 import {sec} from './video';
 
 type CameraKey = {frame: number} & CameraState & {ease?: (t: number) => number};
@@ -15,11 +15,14 @@ const E = 1; // Equal Earth
  * frame; `ease` shapes the move that ends at that key.
  */
 export const CAMERA_KEYS: CameraKey[] = [
-  // 1 · Hook: Africa below, Russia above and bleeding off the frame.
-  {frame: SCENES.hook.from, lon: 40, lat: 38, scale: 640, roll: 0, blend: M},
-  {frame: SCENES.hook.to, lon: 41, lat: 40, scale: 670, roll: 0, blend: M},
+  // 1 · Hook: open on the whole world, glide in toward Russia while its
+  //     border lights up, then ease down to frame Africa below it.
+  //     (Accelerate into the Russia key, decelerate out of it: no stop.)
+  {frame: SCENES.hook.from, lon: 12, lat: 24, scale: 205, roll: 0, blend: M},
+  {frame: HOOK_RUSSIA, lon: 70, lat: 56, scale: 455, roll: 0, blend: M, ease: Easing.in(Easing.sin)},
+  {frame: SCENES.hook.to, lon: 40, lat: 37, scale: 630, roll: 0, blend: M, ease: Easing.out(Easing.sin)},
   // 2 · Numbers: slow pull back.
-  {frame: SCENES.numbers.to, lon: 40, lat: 36, scale: 640, roll: 0, blend: M},
+  {frame: SCENES.numbers.to, lon: 39, lat: 35, scale: 605, roll: 0, blend: M},
   // 3 · Question: pull out to the whole Mercator world.
   {frame: SCENES.question.from + sec(1), lon: 20, lat: 18, scale: 172, roll: -1, blend: M, ease: out},
   {frame: SCENES.question.to, lon: 18, lat: 20, scale: 182, roll: 0, blend: M},

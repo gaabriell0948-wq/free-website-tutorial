@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "still": "remotion still AfricaTrueSize out/still.png --frame=870",
     "render": "remotion render AfricaTrueSize out/africa-true-size.mp4 --codec=h264",
-    "render:preview": "remotion render AfricaTrueSize out/preview.mp4 --codec=h264 --scale=0.5 --crf=28"
+    "render:preview": "remotion render AfricaTrueSize out/preview.mp4 --codec=h264 --scale=0.5 --crf=26"
   },
   "dependencies": {
     "@fontsource/bebas-neue": "^5.3.1",

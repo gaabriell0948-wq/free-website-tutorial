@@ -10,6 +10,8 @@ export type GeoData = {
   countries: Country[];
   /** Dissolved outlines (no internal borders): AFRICA, RUS, CAN, IND. */
   outlines: Record<'AFRICA' | 'RUS' | 'CAN' | 'IND', Outline>;
+  /** Every landmass except Antarctica (shadow, terrain). */
+  land: FeatureCollection<Polygon | MultiPolygon>;
   /** Grouped collections ready to draw. */
   groups: {
     africa: FeatureCollection<Polygon | MultiPolygon>;
@@ -37,6 +39,7 @@ const loadGeoData = (): Promise<GeoData> => {
     return {
       countries,
       outlines,
+      land: fc(countries.filter((c) => c.properties.continent !== 'Antarctica')),
       groups: {
         africa: fc(countries.filter((c) => c.properties.continent === 'Africa')),
         russia: fc(countries.filter((c) => c.properties.id === 'RUS')),

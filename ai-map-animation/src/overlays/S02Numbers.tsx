@@ -25,7 +25,7 @@ const Bar: React.FC<{x: number; value: number; grow: number; drain: number; colo
           height,
           borderRadius: '18px 18px 4px 4px',
           background: `linear-gradient(180deg, ${color} 0%, ${color}AA 100%)`,
-          boxShadow: `0 0 60px ${color}66`,
+          boxShadow: `0 18px 40px rgba(0,0,0,0.55), 0 0 30px ${color}33`,
           opacity: 1 - drain * 0.6,
         }}
       />

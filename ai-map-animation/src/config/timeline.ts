@@ -16,6 +16,9 @@ export const SCENES = {
 
 export type SceneName = keyof typeof SCENES;
 
+/** Hook camera beat: arrival over Russia, before easing down to Africa. */
+export const HOOK_RUSSIA = sec(1.4);
+
 /** Word-level cues inside the voiceover. */
 export const CUES = {
   hookBigger: sec(1.2),

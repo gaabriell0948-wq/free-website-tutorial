@@ -20,9 +20,9 @@ const LATS = [-30, 0, 30, 60, 75];
 export const TissotGeo: React.FC = () => {
   const f = useCurrentFrame();
   const {path, projection, camera} = useMap();
-  const vis = window(f, SCENES.stretch.from, SCENES.stretch.to + 18, 12);
+  const vis = window(f, SCENES.stretch.from, SCENES.stretch.to + 6, 10);
   if (vis <= 0) return null;
-  const shrink = 1 - ramp(f, SCENES.stretch.to - 12, SCENES.stretch.to + 16);
+  const shrink = 1 - ramp(f, SCENES.stretch.to - 16, SCENES.stretch.to + 4);
   return (
     <g opacity={vis}>
       {LATS.map((lat, i) => {

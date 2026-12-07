@@ -1,6 +1,6 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
-import {BaseMap} from './components/BaseMap';
+import {BaseMap, TerrainOverlay} from './components/BaseMap';
 import {FilmGrain, PaperTexture, Vignette} from './components/Effects';
 import {useFonts} from './components/FontGate';
 import {HighlightShape} from './components/HighlightShape';
@@ -8,7 +8,7 @@ import {MapStage} from './components/MapStage';
 import {PreviewGuides} from './components/PreviewGuides';
 import {cameraAt} from './config/camera';
 import {mapStyleAt} from './config/map-style';
-import {COLORS} from './config/theme';
+import {COLORS, mix, PARCHMENT} from './config/theme';
 import {CUES} from './config/timeline';
 import {useGeoData} from './lib/geo-data';
 import {ContinentLabelsGeo, HookScreen} from './overlays/S01Hook';
@@ -37,12 +37,12 @@ export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides}) => {
 
   const camera = cameraAt(frame);
   const style = mapStyleAt(frame);
-  const africa = (dx = 0, color: string = COLORS.africa) => (
+  const africa = (dx = 0, color: string = mix(COLORS.africa, PARCHMENT.highlight, style.sepia)) => (
     <g transform={`translate(${dx} 0)`}>
       <HighlightShape outline={data.outlines.AFRICA} borders={data.groups.africa} color={color} style={style.africa} />
     </g>
   );
-  const russia = (dx = 0, color: string = COLORS.russia) => (
+  const russia = (dx = 0, color: string = mix(COLORS.russia, PARCHMENT.highlight, style.sepia)) => (
     <g transform={`translate(${dx} 0)`}>
       <HighlightShape outline={data.outlines.RUS} color={color} style={style.russia} dashed={frame > CUES.russiaLift + 10} />
     </g>
@@ -55,10 +55,9 @@ export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides}) => {
         data={data}
         width={width}
         height={height}
-        filter={style.sepia > 0 ? `invert(${0.92 * style.sepia}) sepia(${style.sepia}) contrast(${1 + 1.3 * style.sepia}) brightness(${1 - 0.05 * style.sepia})` : undefined}
         overlay={
           <>
-            <PaperTexture opacity={0.55 * style.sepia} />
+            <PaperTexture opacity={0.4 * style.sepia} />
             {style.dim > 0 && <AbsoluteFill style={{backgroundColor: `rgba(3,7,12,${style.dim})`}} />}
             <HookScreen />
             <NumbersScreen />
@@ -75,15 +74,16 @@ export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides}) => {
           </>
         }
       >
-        <BaseMap landOpacity={style.land} graticuleOpacity={style.graticule} />
+        <BaseMap landOpacity={style.land} graticuleOpacity={style.graticule} sepia={style.sepia} />
         {style.glitch > 0 && (
-          <g style={{mixBlendMode: 'screen'}} opacity={0.7}>
+          <g style={{mixBlendMode: 'screen'}} opacity={0.45}>
             {africa(-16, '#FF2A4F')}
             {russia(16, '#00E5FF')}
           </g>
         )}
         {africa()}
         {russia()}
+        <TerrainOverlay opacity={0.16 * (1 - style.sepia)} />
         <GreenlandFlashGeo />
         <ContinentLabelsGeo />
         <RhumbLineGeo />

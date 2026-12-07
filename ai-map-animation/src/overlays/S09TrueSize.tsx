@@ -27,8 +27,8 @@ const Dropped: React.FC<{shape: Outline; drop: (typeof DROPS)[keyof typeof DROPS
       <path d={d} fill="#000" fillOpacity={0.35 * lift} transform={`translate(${18 * lift} ${30 * lift})`} filter="url(#soft-shadow)" />
       <g transform={`translate(0 ${-14 * lift})`}>
         <path d={d} fill={color} fillOpacity={0.72} />
-        <path d={d} fill="none" stroke={color} strokeWidth={10} strokeOpacity={0.6 * land} filter="url(#glow)" />
-        <path d={d} fill="none" stroke="#fff" strokeOpacity={0.85} strokeWidth={2.4} strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={color} strokeWidth={8} strokeOpacity={0.4 * land} filter="url(#glow)" />
+        <path d={d} fill="none" stroke="#fff" strokeOpacity={0.75} strokeWidth={1.6} strokeLinejoin="round" />
       </g>
     </g>
   );
@@ -51,7 +51,7 @@ export const TrueSizeGeo: React.FC = () => {
 export const TrueSizeScreen: React.FC = () => {
   const f = useCurrentFrame();
   const share = Math.round(RUSSIA_SHARE_OF_AFRICA * 100 * ramp(f, CUES.russiaLand, CUES.russiaLand + 22));
-  const meter = ramp(f, CUES.russiaLand - 4, CUES.russiaLand + 6) * (1 - ramp(f, CUES.canada - 16, CUES.canada - 6));
+  const meter = ramp(f, CUES.russiaLand - 4, CUES.russiaLand + 6) * (1 - ramp(f, CUES.revealPause - 6, CUES.revealPause + 4));
   return (
     <>
       <Headline inFrame={CUES.morphEnd - 6} outFrame={SCENES.reveal.from} y={270} x={70} align="left" size={84} enter="rise" color={COLORS.text}>
