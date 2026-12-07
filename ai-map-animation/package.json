@@ -1,0 +1,33 @@
+{
+  "name": "ai-map-animation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion + D3-geo vertical map animation: Why Africa Is Much Bigger Than You Think",
+  "scripts": {
+    "data": "node scripts/build-geodata.mjs",
+    "dev": "remotion studio",
+    "preview": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "still": "remotion still AfricaTrueSize out/still.png --frame=870",
+    "render": "remotion render AfricaTrueSize out/africa-true-size.mp4 --codec=h264",
+    "render:preview": "remotion render AfricaTrueSize out/preview.mp4 --codec=h264 --scale=0.5 --crf=28"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@remotion/cli": "4.0.549",
+    "d3-geo": "^3.1.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "typescript": "5.9.3"
+  }
+}
