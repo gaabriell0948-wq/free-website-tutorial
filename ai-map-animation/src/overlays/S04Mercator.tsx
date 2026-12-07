@@ -1,7 +1,7 @@
 import React from 'react';
 import {interpolate, useCurrentFrame} from 'remotion';
 import {GeoLabel, GeoMarker} from '../components/GeoLabel';
-import {Headline} from '../components/Headline';
+import {Headline, Kicker} from '../components/Headline';
 import {STATS} from '../config/stats';
 import {COLORS} from '../config/theme';
 import {SCENES} from '../config/timeline';
@@ -70,8 +70,13 @@ export const MercatorTitleScreen: React.FC = () => {
   const from = SCENES.mercator.from;
   const year = Math.round(interpolate(f, [from + 6, from + 24], [1500, STATS.mercatorYear.value], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
   return (
-    <Headline inFrame={from + 4} outFrame={SCENES.mercator.to + 2} y={330} size={96} font="serif" color={COLORS.ink} tracking={6}>
-      {`MERCATOR · ${year}`}
-    </Headline>
+    <>
+      <Headline inFrame={from + 4} outFrame={SCENES.mercator.to + 2} y={330} size={96} font="serif" color={COLORS.ink} tracking={6}>
+        {`MERCATOR · ${year}`}
+      </Headline>
+      <Kicker inFrame={from + 14} outFrame={SCENES.mercator.to + 2} y={410} accent={COLORS.ink} color={COLORS.ink}>
+        GERARDUS MERCATOR
+      </Kicker>
+    </>
   );
 };

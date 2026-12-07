@@ -1,7 +1,8 @@
 import type {Geometry} from 'geojson';
 import React, {useMemo} from 'react';
-import {useCurrentFrame} from 'remotion';
+import {Easing, useCurrentFrame} from 'remotion';
 import {Headline} from '../components/Headline';
+import {Odometer} from '../components/Odometer';
 import {RUSSIA_SHARE_OF_AFRICA} from '../config/stats';
 import {COLORS, FONTS} from '../config/theme';
 import {CUES, SCENES} from '../config/timeline';
@@ -50,11 +51,11 @@ export const TrueSizeGeo: React.FC = () => {
 
 export const TrueSizeScreen: React.FC = () => {
   const f = useCurrentFrame();
-  const share = Math.round(RUSSIA_SHARE_OF_AFRICA * 100 * ramp(f, CUES.russiaLand, CUES.russiaLand + 22));
+  const share = Math.round(RUSSIA_SHARE_OF_AFRICA * 100) * ramp(f, CUES.russiaLand, CUES.russiaLand + 22, Easing.out(Easing.cubic));
   const meter = ramp(f, CUES.russiaLand - 4, CUES.russiaLand + 6) * (1 - ramp(f, CUES.revealPause - 6, CUES.revealPause + 4));
   return (
     <>
-      <Headline inFrame={CUES.morphEnd - 6} outFrame={SCENES.reveal.from} y={270} x={70} align="left" size={84} enter="rise" color={COLORS.text}>
+      <Headline inFrame={CUES.morphEnd - 6} outFrame={SCENES.reveal.from} y={270} x={70} align="left" size={84} enter="reveal" color={COLORS.text}>
         TRUE SIZE
       </Headline>
       <Headline inFrame={CUES.morphEnd} outFrame={SCENES.reveal.from} y={335} x={72} align="left" size={28} font="body" enter="rise" color={COLORS.muted} tracking={3}>
@@ -62,7 +63,7 @@ export const TrueSizeScreen: React.FC = () => {
       </Headline>
       {meter > 0 && (
         <div style={{position: 'absolute', left: 0, right: 0, top: 1330, textAlign: 'center', opacity: meter, fontFamily: FONTS.body, color: COLORS.text}}>
-          <span style={{fontFamily: FONTS.headline, fontSize: 120, color: COLORS.russia, fontVariantNumeric: 'tabular-nums'}}>{share}%</span>
+          <Odometer value={share} decimals={0} size={120} color={COLORS.russia} suffix={<span>%</span>} />
           <div style={{fontSize: 30, fontWeight: 700, letterSpacing: 4, marginTop: -6}}>OF AFRICA'S AREA</div>
         </div>
       )}

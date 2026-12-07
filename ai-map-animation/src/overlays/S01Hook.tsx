@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {GeoLabel} from '../components/GeoLabel';
-import {Headline} from '../components/Headline';
+import {Headline, Kicker} from '../components/Headline';
 import {COLORS} from '../config/theme';
 import {CUES, HOOK_RUSSIA, SCENES} from '../config/timeline';
 import {ramp} from '../lib/track';
@@ -26,13 +26,16 @@ export const HookScreen: React.FC = () => {
   const text = `RUSSIA ${flipped ? '<' : '>'} AFRICA?`;
   const head = (dx: number, color: string, opacity = 1) => (
     <div style={{position: 'absolute', inset: 0, transform: `translateX(${dx}px)`, opacity, mixBlendMode: dx ? 'screen' : undefined}}>
-      <Headline inFrame={CUES.hookBigger} outFrame={SCENES.hook.to} y={300} size={140} enter="stamp" color={color}>
+      <Headline inFrame={CUES.hookBigger} outFrame={SCENES.hook.to} y={330} size={140} enter="stamp" color={color}>
         {text}
       </Headline>
     </div>
   );
   return (
     <>
+      <Kicker inFrame={CUES.hookBigger - 6} outFrame={SCENES.hook.to} y={238} accent={COLORS.russia} color={COLORS.text}>
+        ON MOST WORLD MAPS
+      </Kicker>
       {glitch && head(-14, '#FF2A4F', 0.8)}
       {glitch && head(14, '#00E5FF', 0.8)}
       {head(0, COLORS.text)}

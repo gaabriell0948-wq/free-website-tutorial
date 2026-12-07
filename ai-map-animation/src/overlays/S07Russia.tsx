@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {times} from '../components/format';
 import {GeoParallel} from '../components/GeoParallel';
-import {Headline} from '../components/Headline';
+import {Headline, Kicker} from '../components/Headline';
 import {mercatorAreaFactor} from '../config/stats';
 import {COLORS, FONTS} from '../config/theme';
 import {SCENES} from '../config/timeline';
@@ -23,9 +23,14 @@ export const RussiaSpanGeo: React.FC = () => {
 };
 
 export const RussiaScreen: React.FC = () => (
-  <Headline inFrame={SCENES.russia.from + 10} outFrame={SCENES.russia.to + 4} y={1400} size={84} enter="rise" color={COLORS.text} glow={COLORS.russia}>
-    41°N – 78°N
-  </Headline>
+  <>
+    <Kicker inFrame={SCENES.russia.from + 6} outFrame={SCENES.russia.to + 4} y={1350} accent={COLORS.russia} color={COLORS.text}>
+      RUSSIA SPANS
+    </Kicker>
+    <Headline inFrame={SCENES.russia.from + 10} outFrame={SCENES.russia.to + 4} y={1418} size={88} enter="reveal" color={COLORS.text}>
+      41°N – 78°N
+    </Headline>
+  </>
 );
 
 /**

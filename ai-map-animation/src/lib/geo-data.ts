@@ -1,4 +1,4 @@
-import type {Feature, FeatureCollection, MultiPolygon, Polygon} from 'geojson';
+import type {Feature, FeatureCollection, LineString, MultiLineString, MultiPolygon, Polygon} from 'geojson';
 import {useEffect, useState} from 'react';
 import {cancelRender, continueRender, delayRender, staticFile} from 'remotion';
 
@@ -10,6 +10,9 @@ export type GeoData = {
   countries: Country[];
   /** Dissolved outlines (no internal borders): AFRICA, RUS, CAN, IND. */
   outlines: Record<'AFRICA' | 'RUS' | 'CAN' | 'IND', Outline>;
+  /** Major rivers and lakes (Natural Earth 1:50m), for map detail. */
+  rivers: FeatureCollection<LineString | MultiLineString>;
+  lakes: FeatureCollection<Polygon | MultiPolygon>;
   /** Every landmass except Antarctica (shadow, terrain). */
   land: FeatureCollection<Polygon | MultiPolygon>;
   /** Grouped collections ready to draw. */
@@ -32,13 +35,17 @@ const loadGeoData = (): Promise<GeoData> => {
   cache ??= Promise.all([
     fetchJson<FeatureCollection<Polygon | MultiPolygon, CountryProps>>('geo/countries-50m.json'),
     fetchJson<FeatureCollection<Polygon | MultiPolygon, {id: string}>>('geo/outlines-50m.json'),
-  ]).then(([countriesFc, outlinesFc]) => {
+    fetchJson<FeatureCollection<LineString | MultiLineString>>('geo/rivers-50m.json'),
+    fetchJson<FeatureCollection<Polygon | MultiPolygon>>('geo/lakes-50m.json'),
+  ]).then(([countriesFc, outlinesFc, rivers, lakes]) => {
     const countries = countriesFc.features as Country[];
     const outlines = Object.fromEntries(outlinesFc.features.map((f) => [f.properties.id, f])) as GeoData['outlines'];
     const fc = (features: Country[]): FeatureCollection<Polygon | MultiPolygon> => ({type: 'FeatureCollection', features});
     return {
       countries,
       outlines,
+      rivers,
+      lakes,
       land: fc(countries.filter((c) => c.properties.continent !== 'Antarctica')),
       groups: {
         africa: fc(countries.filter((c) => c.properties.continent === 'Africa')),

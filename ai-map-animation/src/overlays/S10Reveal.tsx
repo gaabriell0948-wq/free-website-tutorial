@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
-import {Headline} from '../components/Headline';
-import {STATS} from '../config/stats';
+import {Headline, Kicker} from '../components/Headline';
+import {AFRICA_MINUS_RUSSIA_KM2, STATS} from '../config/stats';
 import {COLORS, FONTS} from '../config/theme';
 import {CUES} from '../config/timeline';
 import {sec} from '../config/video';
@@ -55,8 +55,45 @@ export const RevealScreen: React.FC = () => {
         offset += w;
         return el;
       })}
-      <div style={{position: 'absolute', left: BAR.left, top: BAR.top + BAR.height + 10, color: COLORS.africa, fontSize: 26, fontWeight: 800, letterSpacing: 4}}>AFRICA {STATS.africaKm2.label}</div>
-      <Headline inFrame={CUES.finalHeadline} y={300} size={98} enter="stamp" tracking={3}>
+      {/* The space Russia leaves: set up in scene 2, filled by Canada and India. */}
+      <div
+        style={{
+          position: 'absolute',
+          left: BAR.left + (BAR.width * STATS.russiaKm2.value) / total,
+          width: (BAR.width * AFRICA_MINUS_RUSSIA_KM2) / total,
+          top: BAR.top,
+          height: BAR.height,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          fontSize: 22,
+          fontWeight: 800,
+          letterSpacing: 3,
+          color: COLORS.text,
+          opacity: ramp(f, CUES.revealPause + 12, CUES.revealPause + 22) * (1 - ramp(f, CUES.canada - 6, CUES.canada + 2)),
+        }}
+      >
+        {(AFRICA_MINUS_RUSSIA_KM2 / 1e6).toFixed(1)}M km² LEFT OVER
+      </div>
+      <div style={{position: 'absolute', left: BAR.left, top: BAR.top + BAR.height + 10, color: COLORS.africa, fontSize: 22, fontWeight: 800, letterSpacing: 4}}>AFRICA {STATS.africaKm2.label}</div>
+      <div
+        style={{
+          position: 'absolute',
+          right: 1080 - BAR.left - BAR.width,
+          top: BAR.top + BAR.height + 12,
+          color: COLORS.muted,
+          fontSize: 17,
+          fontWeight: 600,
+          letterSpacing: 2,
+          opacity: ramp(f, CUES.finalHeadline, CUES.finalHeadline + 10),
+        }}
+      >
+        AREAS: CIA WORLD FACTBOOK · BRITANNICA
+      </div>
+      <Kicker inFrame={CUES.finalHeadline - 2} y={244} accent={COLORS.africa} color={COLORS.text}>
+        AT TRUE SCALE
+      </Kicker>
+      <Headline inFrame={CUES.finalHeadline} y={366} size={96} enter="reveal" stagger={0.4} tracking={3}>
         {'RUSSIA + CANADA + INDIA\n≈ AFRICA'}
       </Headline>
     </div>

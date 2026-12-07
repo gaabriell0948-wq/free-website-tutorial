@@ -58,6 +58,19 @@ const outlines = {
 };
 write('outlines-50m.json', outlines);
 
+// Rivers (major only) and lakes, for map detail.
+const physical = (file, keep) => {
+  const raw = JSON.parse(fs.readFileSync(path.join(root, 'data/raw', file), 'utf8'));
+  return {
+    type: 'FeatureCollection',
+    features: raw.features
+      .filter((f) => f.geometry && keep(f.properties))
+      .map((f) => ({type: 'Feature', properties: {name: f.properties.name}, geometry: {type: f.geometry.type, coordinates: roundCoords(f.geometry.coordinates)}})),
+  };
+};
+write('rivers-50m.json', physical('ne_50m_rivers_lake_centerlines.geojson', (p) => p.scalerank <= 4));
+write('lakes-50m.json', physical('ne_50m_lakes.geojson', (p) => p.scalerank <= 3));
+
 // Sanity check: spherical polygon areas computed from the dataset itself.
 const km2 = (f) => (geoArea(f) * EARTH_RADIUS_KM ** 2) / 1e6;
 for (const f of outlines.features) console.log(`${f.properties.id.padEnd(6)} ${km2(f).toFixed(2)}M km² (polygon area)`);

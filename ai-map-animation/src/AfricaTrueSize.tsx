@@ -2,7 +2,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Soundtrack} from './audio/Soundtrack';
 import {BaseMap, TerrainOverlay} from './components/BaseMap';
-import {FilmGrain, PaperTexture, Vignette} from './components/Effects';
+import {FilmGrain, OpeningReveal, PaperTexture, Vignette} from './components/Effects';
 import {useFonts} from './components/FontGate';
 import {HighlightShape} from './components/HighlightShape';
 import {MapStage} from './components/MapStage';
@@ -86,7 +86,7 @@ export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides, withA
         )}
         {africa()}
         {russia()}
-        <TerrainOverlay opacity={0.16 * (1 - style.sepia)} />
+        <TerrainOverlay opacity={0.2 * (1 - style.sepia)} sepia={style.sepia} />
         <GreenlandFlashGeo />
         <ContinentLabelsGeo />
         <RhumbLineGeo />
@@ -99,6 +99,7 @@ export const AfricaTrueSize: React.FC<AfricaTrueSizeProps> = ({showGuides, withA
       </MapStage>
       <Vignette />
       <FilmGrain />
+      <OpeningReveal />
       {showGuides && <PreviewGuides />}
       {withAudio && <Soundtrack />}
     </AbsoluteFill>

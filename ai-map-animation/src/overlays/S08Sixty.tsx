@@ -2,7 +2,7 @@ import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {GeoMarker} from '../components/GeoLabel';
 import {GeoParallel} from '../components/GeoParallel';
-import {Headline} from '../components/Headline';
+import {Headline, Kicker} from '../components/Headline';
 import {COLORS, FONTS} from '../config/theme';
 import {CUES, SCENES} from '../config/timeline';
 import {sec} from '../config/video';
@@ -95,8 +95,8 @@ export const SixtyScreen: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            left: target.x + target.side / 2,
-            top: target.y + target.side + 8,
+            left: x + side / 2,
+            top: y + side + 8,
             transform: 'translateX(-50%)',
             fontFamily: FONTS.headline,
             fontSize: 110,
@@ -108,6 +108,9 @@ export const SixtyScreen: React.FC = () => {
           ×{factor.toFixed(factor > 3.95 ? 0 : 1)}
         </div>
       )}
+      <Kicker inFrame={CUES.sixtyFour - 4} outFrame={SCENES.sixty.to + 4} y={318} accent={COLORS.text} color={COLORS.text}>
+        AT 60° NORTH, LAND IS DRAWN
+      </Kicker>
       <Headline inFrame={CUES.sixtyFour} outFrame={SCENES.sixty.to + 4} y={420} size={150} enter="stamp" tracking={6}>
         4× TOO BIG
       </Headline>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
 import {GeoParallel} from '../components/GeoParallel';
-import {Headline} from '../components/Headline';
+import {Headline, Kicker} from '../components/Headline';
 import {COLORS} from '../config/theme';
 import {SCENES} from '../config/timeline';
 import {ramp, window} from '../lib/track';
@@ -20,7 +20,12 @@ export const AfricaSpanGeo: React.FC = () => {
 };
 
 export const AfricaScreen: React.FC = () => (
-  <Headline inFrame={SCENES.africa.from + 22} outFrame={SCENES.africa.to} y={1010} size={96} enter="rise" color={COLORS.text} glow={COLORS.africa}>
-    NEAR TRUE SIZE
-  </Headline>
+  <>
+    <Kicker inFrame={SCENES.africa.from + 16} outFrame={SCENES.africa.to} y={1376} accent={COLORS.africa} color={COLORS.text}>
+      ON THE EQUATOR
+    </Kicker>
+    <Headline inFrame={SCENES.africa.from + 22} outFrame={SCENES.africa.to} y={1436} size={84} enter="reveal" color={COLORS.text}>
+      NEAR TRUE SIZE
+    </Headline>
+  </>
 );

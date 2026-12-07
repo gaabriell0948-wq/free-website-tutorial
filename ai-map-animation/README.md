@@ -28,8 +28,10 @@ Two compositions are registered:
 ## How it is built
 
 - **One continuous camera.** `src/config/camera.ts` keyframes longitude,
-  latitude, zoom, roll and the projection blend for the whole film. Zooms
-  interpolate in log space, and a slight drift keeps the frame alive.
+  latitude, zoom, roll and the projection blend for the whole film. Keys are
+  joined by a monotone cubic spline, so the camera flows through each key
+  without stopping or overshooting. Zooms interpolate in log space, and a
+  slight drift keeps the frame alive.
 - **Projection change.** `src/lib/projection.ts` blends the raw Mercator and
   Equal Earth projections, so the map morphs from Mercator (scenes 1–8,
   distortion) into equal-area Equal Earth (scenes 9–10, true sizes).
@@ -43,18 +45,26 @@ Two compositions are registered:
   procedural hill-shade texture pinned to the map (it pans and zooms with
   the land), an atmosphere rim on the equal-area world, golden Africa
   (`#F2BE45`) and warm orange Russia (`#E86A2E`), thin 0.7 px borders.
-  The 1569 section switches the map to a parchment palette.
+  Coastal shelf glow, ocean grain, Natural Earth lakes and major rivers.
+  Highlight borders get an inner rim light, and a bright head travels along
+  each border as it is drawn on. The 1569 section switches to a parchment palette.
+- **Typography and numbers.** `Headline` (stamp, rise, or letter-by-letter
+  mask reveal), `Kicker` (accent rule plus a small tracked-caps label) and
+  `Odometer` (rolling digits). Scene 2 outlines the 13.3M km² by which
+  Africa exceeds Russia, and scene 10 shows Canada and India filling exactly that gap.
 - **Map styling over time.** `src/config/map-style.ts` sets highlight fills, glows,
   outline draw-on, dimming, sepia and glitch at every frame.
 - **Reusable components** (`src/components`): `MapStage`, `BaseMap`,
   `HighlightShape`, `GeoLabel`, `GeoMarker`, `GeoParallel`, `Headline`,
-  `Vignette`, `FilmGrain`, `PaperTexture`, `PreviewGuides`.
+  `Kicker`, `Odometer`, `Vignette`, `FilmGrain`, `PaperTexture`,
+  `OpeningReveal`, `PreviewGuides`.
 - **Scenes** (`src/overlays`): one file per storyboard scene, timed from
   `src/config/timeline.ts` (scene ranges and word-level voiceover cues).
 
 ## Data
 
-- `data/raw/`: Natural Earth 1:50m and 1:110m Admin 0 countries (GeoJSON,
+- `data/raw/`: Natural Earth 1:50m and 1:110m Admin 0 countries, plus 1:50m
+  lakes and rivers (GeoJSON,
   public domain, <https://www.naturalearthdata.com>, via
   `nvkelso/natural-earth-vector`).
 - `public/geo/`: the data the composition loads, built by

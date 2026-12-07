@@ -35,5 +35,8 @@ export const STATS = {
  */
 export const mercatorAreaFactor = (latDeg: number) => 1 / Math.cos((latDeg * Math.PI) / 180) ** 2;
 
+/** Africa minus Russia: 30,365,000 − 17,098,242 ≈ 13.3M km² (≈ Canada + India). */
+export const AFRICA_MINUS_RUSSIA_KM2 = STATS.africaKm2.value - STATS.russiaKm2.value;
+
 /** Russia's share of Africa's area: 17.1 / 30.4 ≈ 56 %. */
 export const RUSSIA_SHARE_OF_AFRICA = STATS.russiaKm2.value / STATS.africaKm2.value;

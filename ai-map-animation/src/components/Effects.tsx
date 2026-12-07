@@ -28,6 +28,24 @@ export const FilmGrain: React.FC<{opacity?: number}> = ({opacity = 0.07}) => {
   );
 };
 
+/**
+ * Opening: the picture fades up from black while a soft band of light sweeps
+ * across the map, left to right.
+ */
+export const OpeningReveal: React.FC = () => {
+  const frame = useCurrentFrame();
+  if (frame > 40) return null;
+  const black = Math.max(0, 1 - frame / 16);
+  const x = -400 + (frame / 34) * 1900;
+  const band = Math.sin(Math.min(1, frame / 34) * Math.PI);
+  return (
+    <AbsoluteFill style={{pointerEvents: 'none'}}>
+      <AbsoluteFill style={{background: `linear-gradient(100deg, rgba(0,0,0,0) ${x - 260}px, rgba(255,236,200,${0.13 * band}) ${x}px, rgba(0,0,0,0) ${x + 260}px)`, mixBlendMode: 'screen'}} />
+      <AbsoluteFill style={{backgroundColor: `rgba(2,5,9,${black})`}} />
+    </AbsoluteFill>
+  );
+};
+
 /** Aged-paper texture for the 1569 sequence. */
 export const PaperTexture: React.FC<{opacity: number}> = ({opacity}) => {
   if (opacity <= 0.001) return null;
